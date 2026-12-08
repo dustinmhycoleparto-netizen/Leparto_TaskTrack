@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCDC TaskTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="brand">
+                <div class="brand-icon">T</div>
+                <div>
+                    <h1>TaskTrack</h1>
+                    <p>HCDC Student Academic Task Manager</p>
+                </div>
+            </div>
+
+            <span class="school-badge">HCDC STUDENT PORTAL</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">STUDENT DASHBOARD</p>
+                <h2>Stay organized. Stay productive.</h2>
+                <p>Manage your academic responsibilities in one place.</p>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <div>
+                    <p>Total Academic Tasks</p>
+                    <h3 id="totalTasks">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <p>Pending Tasks</p>
+                    <h3 id="pendingTasks">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Completed Tasks</p>
+                    <h3 id="completedTasks">0</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Add Task Form -->
+        <section class="panel add-task-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TASK MANAGEMENT</p>
+                    <h2>Add Academic Task</h2>
+                </div>
+            </div>
+
+            <form id="taskForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="e.g. JavaScript Activity 1"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskSubject">Subject</label>
+                        <input
+                            type="text"
+                            id="taskSubject"
+                            placeholder="e.g. Web Development"
+                            maxlength="80"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskType">Task Type</label>
+                        <select id="taskType" required>
+                            <option value="">Select task type</option>
+                            <option value="Assignment">Assignment</option>
+                            <option value="Quiz">Quiz</option>
+                            <option value="Examination">Examination</option>
+                            <option value="Project">Project</option>
+                            <option value="Laboratory Activity">Laboratory Activity</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="add-button">
+                    + Add Task
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Task List -->
+        <section class="panel tasks-panel">
+
+            <div class="section-heading task-heading">
+                <div>
+                    <p class="eyebrow">YOUR REQUIREMENTS</p>
+                    <h2>Academic Tasks</h2>
+                </div>
+
+                <span id="taskCount" class="task-count">0 tasks</span>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-button active" data-filter="all">
+                    All Tasks
+                </button>
+
+                <button class="filter-button" data-filter="pending">
+                    Pending
+                </button>
+
+                <button class="filter-button" data-filter="completed">
+                    Completed
+                </button>
+            </div>
+
+            <!-- JavaScript displays tasks here -->
+            <div id="taskList" class="task-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>HCDC TaskTrack | Student Academic Task Manager</p>
+        <p>Developed using HTML, CSS, and JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
